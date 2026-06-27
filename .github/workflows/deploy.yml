@@ -20,9 +20,15 @@ jobs:
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
+            if [ ! -d ~/backend ]; then
+              git clone https://github.com/Chamidilshika/CI-CD_Dockerized_WebApp ~/backend
+            fi
+
             cd ~/backend
             git pull origin main
+
             docker stop backend || true
             docker rm backend || true
+
             docker build -t backend-app .
             docker run -d -p 80:5000 --name backend backend-app
